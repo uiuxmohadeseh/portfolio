@@ -1,6 +1,8 @@
 @font-face{font-family:Jakarta;src:url('assets/fonts/PlusJakartaSans-400.ttf');font-weight:400;font-display:swap}
 /* Keep the mobile menu in a readable vertical list on case-study pages too. */
 body .new-header .new-mobile-nav:not([hidden]){display:block}
+.project-pattern .project-visual{height:auto;aspect-ratio:1856 / 738}
+.project-pattern .project-visual img{width:100%;height:100%;object-fit:contain}
 @font-face{font-family:Jakarta;src:url('assets/fonts/PlusJakartaSans-500.ttf');font-weight:500;font-display:swap}
 @font-face{font-family:Jakarta;src:url('assets/fonts/PlusJakartaSans-600.ttf');font-weight:600;font-display:swap}
 @font-face{font-family:Jakarta;src:url('assets/fonts/PlusJakartaSans-700.ttf');font-weight:700;font-display:swap}
@@ -70,3 +72,7 @@ html[lang=fa]{direction:rtl;--body:YekanBakh,sans-serif;--heading:YekanBakh,sans
 .project-estate .estate-stack img{position:absolute;left:3%;bottom:1%;width:94%;height:auto;aspect-ratio:1.75;object-fit:cover;object-position:top;border:1px solid #ffffff80;border-radius:6px;background:#fff;box-shadow:0 4px 12px #05031945;transform-origin:center bottom}.estate-stack img:nth-child(1){transform:translate(0,0) scale(1);z-index:3}.estate-stack img:nth-child(2){transform:translate(0,-15%) scale(.93);z-index:2;opacity:.72;box-shadow:0 3px 8px #05031930}.estate-stack img:nth-child(3){transform:translate(0,-30%) scale(.865);z-index:1;opacity:.45;box-shadow:0 2px 5px #05031920}
 @keyframes hero-caret-blink{0%,60%,100%{opacity:1}61%,99%{opacity:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.button:hover,.passion-note:hover{transform:none}.hero-typing-caret{display:none}}
+
+/* Match the UX pattern cover's native proportions at every viewport. */
+.redesign-home .project-pattern .project-visual{height:auto;aspect-ratio:1856 / 738}
+.redesign-home .project-pattern .project-visual img{width:100%;height:100%;object-fit:contain}
