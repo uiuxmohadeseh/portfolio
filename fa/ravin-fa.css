@@ -1,0 +1,17 @@
+html[lang=fa] .rav-main,html[lang=fa] .rav-main *{font-family:YekanBakh,sans-serif;letter-spacing:0}
+html[lang=fa] .rav-overview,html[lang=fa] .rav-section{direction:rtl;text-align:right}
+html[lang=fa] .rav-sidebar nav{border-left:0;border-right:1px solid #3b2a59;padding-left:0;padding-right:16px}
+html[lang=fa] .rav-sidebar nav a.is-current::before{left:auto;right:-17px}
+html[lang=fa] .rav-overview h1{line-height:1.6}
+html[lang=fa] .rav-section h2,html[lang=fa] .rav-section h3{line-height:1.6}
+html[lang=fa] .rav-section h2 span{margin-left:10px}
+html[lang=fa] .rav-known-grid ul,html[lang=fa] .rav-capability-map ul{padding-right:0}
+html[lang=fa] .rav-logic-diagram svg{display:none}html[lang=fa] .rav-logic-mobile{display:grid;gap:20px}
+html[lang=fa] .rav-logic-mobile__step,html[lang=fa] .rav-logic-mobile__decision{position:relative;border:1px solid #8e6db7;border-radius:12px;background:#2b1c49;padding:14px 16px;color:#f5f2ff}
+html[lang=fa] .rav-logic-mobile__step{text-align:center;font-weight:600;background:#3827aa}
+html[lang=fa] .rav-logic-mobile__decision p{margin:10px 0;color:#e1d8ea}html[lang=fa] .rav-logic-mobile__decision p span{color:#ff9b4c;margin-left:8px}html[lang=fa] .rav-logic-mobile__decision small{color:#c3a3ee}
+html[lang=fa] .rav-persona-image .rav-photo,html[lang=fa] .rav-showcase img,html[lang=fa] .rav-events img{direction:ltr}
+html[lang=fa] .abe{direction:rtl;text-align:right}html[lang=fa] .abe-option{text-align:right}html[lang=fa] .abe-message--user{justify-content:flex-end}html[lang=fa] .abe-message__body{text-align:right}
+html[lang=fa] .rav-metrics dl>div:first-child{padding-left:22px;padding-right:72px}html[lang=fa] .rav-metrics .rav-metrics__icon{left:auto;right:0}html[lang=fa] .rav-metrics dl>div+div{border-left:0;border-right:1px solid #725397}
+html[lang=fa] .rav-tradeoffs__item{text-align:right}html[lang=fa] .rav-tradeoffs__item svg{margin:0 0 8px auto}
+@media(max-width:700px){html[lang=fa] .rav-metrics dl>div:first-child{padding-left:0;padding-right:62px}html[lang=fa] .rav-metrics dl>div+div{border-right:0}html[lang=fa] .rav-sidebar nav a.is-current::before{right:-8px}}
