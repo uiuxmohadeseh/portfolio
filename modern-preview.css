@@ -91,6 +91,15 @@ html[lang=fa] .portfolio-loader-name{letter-spacing:0}
 @keyframes loader-name{from{opacity:0;transform:translateY(12px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 @keyframes loader-progress{from{transform:translateX(-100%)}to{transform:translateX(185%)}}
 @keyframes loader-drift{from{transform:translateY(0)}to{transform:translateY(18px)}}
+@media(max-width:700px){
+  .redesign-home .career-resume{justify-content:flex-start;margin:24px 0 0 26px}
+  .redesign-home .career-resume .button{min-height:46px;padding-inline:20px}
+  .portfolio-loader{padding:24px;gap:16px;text-align:center}
+  .portfolio-loader-name{max-width:100%;font-size:clamp(24px,7vw,32px);line-height:1.5;white-space:normal;animation:loader-name-mobile .55s ease-out both}
+  .portfolio-loader::before,.portfolio-loader::after{width:150px;height:150px;filter:blur(28px);opacity:.2}
+  .portfolio-loader-line{width:90px}
+}
+@keyframes loader-name-mobile{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
 @media(max-width:1000px){
   body.mobile-menu-open{overflow:hidden}
