@@ -2,6 +2,100 @@
   const fa = document.documentElement.lang === 'fa';
   const menuButton = document.querySelector('.new-menu-button');
   const mobileNav = document.querySelector('.new-mobile-nav');
+  const visualTrack = document.querySelector('.visual-track');
+  if (visualTrack) {
+    const gallery = visualTrack.closest('.visual-showcase');
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    const originals = [...visualTrack.children];
+    let clones = [], hovering = false, touching = false, visible = false, resumeAt = 0, lastTime = 0, remainder = 0;
+    let dragStart = null, dragMoved = false, suppressClick = false;
+    let curveFrame = 0;
+    const updateCurve = () => {
+      curveFrame = 0;
+      const bounds = visualTrack.getBoundingClientRect();
+      const middle = bounds.left + bounds.width / 2;
+      const radius = Math.max(bounds.width / 2, 1);
+      [...visualTrack.children].forEach(card => {
+        const center = bounds.left + card.offsetLeft - visualTrack.scrollLeft + card.offsetWidth / 2;
+        const distance = Math.max(-1, Math.min(1, (center - middle) / radius));
+        card.style.setProperty('--curve-angle', `${distance * 3}deg`);
+        card.style.setProperty('--curve-offset', `${distance * distance * 22}px`);
+      });
+    };
+    const queueCurve = () => { if (!curveFrame) curveFrame = requestAnimationFrame(updateCurve); };
+    visualTrack.addEventListener('scroll', queueCurve, {passive:true});
+    window.addEventListener('resize', queueCurve);
+    const clearClones = () => { clones.forEach(node => node.remove()); clones = []; visualTrack.classList.remove('is-moving'); };
+    const setupClones = () => {
+      clearClones();
+      if (motionPreference.matches) return;
+      clones = [0, 1].flatMap(() => originals.map(card => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.querySelectorAll('a,button').forEach(link => link.tabIndex = -1);
+        visualTrack.appendChild(clone);
+        return clone;
+      }));
+      visualTrack.classList.add('is-moving');
+      const middleCard = clones[Math.floor(originals.length / 2)];
+      visualTrack.scrollLeft = middleCard.offsetLeft + middleCard.offsetWidth / 2 - visualTrack.clientWidth / 2;
+      queueCurve();
+    };
+    setupClones();
+    queueCurve();
+    motionPreference.addEventListener('change', setupClones);
+    gallery?.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') hovering = true; });
+    gallery?.addEventListener('pointerleave', () => { hovering = false; resumeAt = performance.now() + 100; });
+    visualTrack.addEventListener('pointerdown', event => {
+      touching = true;
+      if (event.pointerType === 'mouse' && event.button === 0) {
+        dragStart = {x: event.clientX, scroll: visualTrack.scrollLeft, id: event.pointerId};
+        dragMoved = false;
+      }
+    });
+    visualTrack.addEventListener('pointermove', event => {
+      if (!dragStart || event.pointerId !== dragStart.id) return;
+      const delta = event.clientX - dragStart.x;
+      if (!dragMoved && Math.abs(delta) > 5) {
+        dragMoved = true;
+        visualTrack.setPointerCapture(event.pointerId);
+        visualTrack.classList.add('is-dragging');
+      }
+      if (dragMoved) { event.preventDefault(); visualTrack.scrollLeft = dragStart.scroll - delta; }
+    });
+    const endDrag = () => {
+      if (dragMoved) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 0); }
+      dragStart = null; dragMoved = false; visualTrack.classList.remove('is-dragging');
+      if (touching) { touching = false; resumeAt = performance.now() + 400; }
+    };
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    visualTrack.addEventListener('click', event => { if (suppressClick) { event.preventDefault(); event.stopPropagation(); } }, true);
+    visualTrack.addEventListener('dragstart', event => event.preventDefault());
+    visualTrack.addEventListener('wheel', () => { resumeAt = performance.now() + 1800; }, {passive:true});
+    const move = direction => {
+      resumeAt = performance.now() + 2500;
+      visualTrack.scrollBy({left: direction * visualTrack.clientWidth * .72, behavior: motionPreference.matches ? 'instant' : 'smooth'});
+    };
+    gallery?.querySelector('.visual-prev')?.addEventListener('click', () => move(-1));
+    gallery?.querySelector('.visual-next')?.addEventListener('click', () => move(1));
+    if ('IntersectionObserver' in window) new IntersectionObserver(entries => { visible = entries[0].isIntersecting; lastTime = 0; }, {threshold:.05}).observe(visualTrack);
+    else visible = true;
+    const animate = now => {
+      const elapsed = Math.min(now - (lastTime || now), 50); lastTime = now;
+      if (visible && !document.hidden && !motionPreference.matches && !hovering && !touching && !gallery?.querySelector(':focus-visible') && now > resumeAt && clones.length) {
+        const loopWidth = clones[0].offsetLeft - originals[0].offsetLeft;
+        if (loopWidth > 0) {
+          if (visualTrack.scrollLeft >= loopWidth * 1.5) visualTrack.scrollLeft -= loopWidth;
+          else if (visualTrack.scrollLeft < loopWidth * .5) visualTrack.scrollLeft += loopWidth;
+          remainder += elapsed * .025;
+          if (remainder >= 1) { const distance = Math.floor(remainder); visualTrack.scrollLeft += distance; remainder -= distance; }
+        }
+      }
+      requestAnimationFrame(animate);
+    };
+    requestAnimationFrame(animate);
+  }
   function closeMenu() {
     if (!menuButton || !mobileNav) return;
     menuButton.setAttribute('aria-expanded', 'false');
@@ -40,7 +134,8 @@
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         links.forEach(link => {
-          const active = link.hash === '#' + entry.target.id;
+          const sectionHash = entry.target.id === 'visual-work' ? '#work' : entry.target.id === 'approach' ? '#about' : '#' + entry.target.id;
+          const active = link.hash === sectionHash;
           link.classList.toggle('active', active);
           if (active) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current');
         });
@@ -54,62 +149,58 @@
     link.addEventListener('click', () => {link.href = path + location.hash;});
   });
   function initializeScrollMotion() {
-    if (!document.body.classList.contains('redesign-home') ||
-        !('IntersectionObserver' in window) || !Element.prototype.animate) return;
-
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const mobileMotion = matchMedia('(max-width:700px)');
-    const active = new Map();
-    // Keep text and the hero immediately readable. Only the card surfaces enter.
-    const targets = [...document.querySelectorAll('.featured-project,.timeline-card,.passion-notes,.new-channel')];
-    targets.forEach(element => {
-      element.dataset.scrollReveal = element.matches('.timeline-card') ? 'timeline' : 'card';
-      element.dataset.scrollState = reducedMotion.matches ? 'visible' : 'waiting';
-    });
-    if (reducedMotion.matches) return;
-
-    function settle(element) {
-      element.dataset.scrollState = 'visible';
-      active.delete(element);
+    if (!document.body.classList.contains('redesign-home') || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const selector = '.featured-project, .visual-showcase-heading, .timeline-card, .design-approach .approach-portrait, .approach-copy > .section-label, .approach-copy > h2, .approach-intro, .approach-principle, .passion-copy, .passion-note, .new-contact > .section-label, .new-contact > h2, .new-contact > p, .contact-feature, .contact-alternatives';
+    const targets = [...document.querySelectorAll(selector)];
+    if (reduced.matches) return;
+    let lastStart = 0;
+    const running = new Set();
+    const pending = new Set();
+    function reveal(element) {
+      element.style.removeProperty('opacity');
+      element.style.removeProperty('translate');
+      pending.delete(element);
     }
+    // Prepare only elements below the initial viewport, before they can appear.
+    targets.forEach(element => {
+      if (element.getBoundingClientRect().top > innerHeight + 20) {
+        element.style.opacity = '0';
+        element.style.translate = '0 14px';
+        pending.add(element);
+      }
+    });
     const observer = new IntersectionObserver(entries => {
-      let batchIndex = 0;
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
+      entries.filter(entry => entry.isIntersecting).sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top).forEach(entry => {
         const element = entry.target;
         observer.unobserve(element);
-        if (reducedMotion.matches || element.contains(document.activeElement)) {
-          settle(element);
-          continue;
-        }
-        const career = element.matches('.timeline-card');
-        const rise = mobileMotion.matches ? 10 : career ? 12 : 16;
-        const delay = mobileMotion.matches ? 0 : Math.min(batchIndex++ * 65,130);
-        element.dataset.scrollState = 'entering';
+        if (!pending.has(element)) return;
+        if (element.contains(document.activeElement)) { reveal(element); return; }
+        const now = performance.now();
+        const delay = Math.min(220, Math.max(0, lastStart - now));
+        lastStart = now + delay + 75;
         const animation = element.animate([
-          {opacity:.3,translate:`0px ${rise}px`},
-          {opacity:1,translate:'0px 0px'}
-        ], {
-          duration:career ? 620 : 700,
-          delay,easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'
-        });
-        active.set(element,animation);
-        animation.onfinish = animation.oncancel = () => settle(element);
-      }
-    },{rootMargin:'0px 0px -32px 0px',threshold:.08});
+          { opacity: 0, translate: '0 14px' },
+          { opacity: 1, translate: '0 0' }
+        ], { duration: 720, delay, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'both' });
+        running.add(animation);
+        animation.onfinish = () => { reveal(element); running.delete(animation); animation.cancel(); };
+        animation.oncancel = () => { reveal(element); running.delete(animation); };
+      });
+    }, { rootMargin: '0px 0px 80px 0px', threshold: 0 });
     targets.forEach(element => observer.observe(element));
-    document.addEventListener('focusin',event => {
-      const element = event.target.closest('[data-scroll-reveal]');
-      if (!element) return;
-      observer.unobserve(element);
-      active.get(element)?.finish();
-      settle(element);
+    document.addEventListener('focusin', event => {
+      const target = event.target.closest(selector);
+      if (!target) return;
+      observer.unobserve(target);
+      reveal(target);
+      target.getAnimations().filter(animation => running.has(animation)).forEach(animation => animation.finish());
     });
-    reducedMotion.addEventListener('change',event => {
+    reduced.addEventListener('change', event => {
       if (!event.matches) return;
       observer.disconnect();
-      active.forEach(animation => animation.finish());
-      targets.forEach(settle);
+      running.forEach(animation => animation.finish());
+      pending.forEach(reveal);
     });
   }
   initializeScrollMotion();
