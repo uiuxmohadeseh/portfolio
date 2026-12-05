@@ -99,11 +99,15 @@
   function closeMenu() {
     if (!menuButton || !mobileNav) return;
     menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', fa ? 'باز کردن منو' : 'Open navigation');
+    document.body.classList.remove('mobile-menu-open');
     mobileNav.hidden = true;
   }
   menuButton?.addEventListener('click', () => {
     const open = menuButton.getAttribute('aria-expanded') !== 'true';
     menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? (fa ? 'بستن منو' : 'Close navigation') : (fa ? 'باز کردن منو' : 'Open navigation'));
+    document.body.classList.toggle('mobile-menu-open', open);
     mobileNav.hidden = !open;
   });
   mobileNav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));

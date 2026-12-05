@@ -76,6 +76,40 @@ html[lang=fa] .redesign-home .contact-decoration{right:auto;left:-110px}html[lan
 @keyframes modern-float{0%{transform:translate(0,0) rotate(32deg)}100%{transform:translate(-20px,25px) rotate(40deg)}}
 @keyframes modern-orb{0%{transform:translate(0,0)}100%{transform:translate(18px,-20px)}}
 
+.redesign-home .career-resume{display:flex;justify-content:center;margin-top:38px}
+.redesign-home .career-resume .button{min-height:48px;padding-inline:24px;border-color:#c5a5ee91;background:#a47bff10}
+.redesign-home .career-resume .button:hover{background:#a47bff29;border-color:#dfceff}
+.portfolio-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#282044,#0a0722 65%);color:#faf7ff;transition:opacity .4s ease,visibility .4s;pointer-events:none}
+.portfolio-loader::before,.portfolio-loader::after{content:'';position:absolute;border-radius:50%;filter:blur(20px);opacity:.28;pointer-events:none}
+.portfolio-loader::before{width:240px;height:240px;left:8%;top:12%;background:#7452ac;animation:loader-drift 2.4s ease-in-out infinite alternate}
+.portfolio-loader::after{width:200px;height:200px;right:9%;bottom:14%;background:#a85c44;animation:loader-drift 2.8s ease-in-out infinite alternate-reverse}
+.portfolio-loader-name{position:relative;font:600 clamp(25px,6vw,42px)/1.5 var(--heading);letter-spacing:-.03em;animation:loader-name .85s cubic-bezier(.22,.61,.36,1) both}
+html[lang=fa] .portfolio-loader-name{letter-spacing:0}
+.portfolio-loader-line{position:relative;display:block;width:110px;height:2px;overflow:hidden;border-radius:3px;background:#d9c8f32b}
+.portfolio-loader-line::after{content:'';display:block;width:55%;height:100%;border-radius:3px;background:linear-gradient(90deg,#9c68ef,#ff821f);animation:loader-progress 1s ease-in-out infinite alternate}
+.portfolio-loader.is-finished{opacity:0;visibility:hidden}
+@keyframes loader-name{from{opacity:0;transform:translateY(12px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes loader-progress{from{transform:translateX(-100%)}to{transform:translateX(185%)}}
+@keyframes loader-drift{from{transform:translateY(0)}to{transform:translateY(18px)}}
+
+@media(max-width:1000px){
+  body.mobile-menu-open{overflow:hidden}
+  .redesign-home .new-header:has(.new-mobile-nav:not([hidden])){background:transparent;backdrop-filter:none}
+  .redesign-home .new-header .identity,.redesign-home .new-menu-button{position:relative;z-index:3}
+  .redesign-home .new-menu-button[aria-expanded=true] .icon{display:none}
+  .redesign-home .new-menu-button[aria-expanded=true]::after{content:'×';font:300 31px/1 sans-serif;color:#f8f5ff}
+  body.redesign-home .new-header .new-mobile-nav:not([hidden]){position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:4px;overflow:auto;isolation:isolate;padding:90px clamp(28px,9vw,100px) 36px;border:0;border-radius:0;background:#100b27f2;box-shadow:none;backdrop-filter:blur(30px)}
+  .redesign-home .new-mobile-nav::before,.redesign-home .new-mobile-nav::after{content:'';position:absolute;z-index:-1;pointer-events:none;filter:blur(8px);opacity:.48;box-shadow:inset 12px 12px 35px #ffffff28,inset -20px -20px 40px #09051b88,0 30px 70px #08041d88}
+  .redesign-home .new-mobile-nav::before{width:240px;height:340px;right:-110px;top:8%;border-radius:38% 30% 42% 34%;transform:rotate(35deg);background:linear-gradient(145deg,#9b72dc,#39265d 65%,#211530);animation:menu-shape-one 10s ease-in-out infinite alternate}
+  .redesign-home .new-mobile-nav::after{width:250px;height:250px;left:-125px;bottom:2%;border-radius:50%;background:radial-gradient(circle at 32% 26%,#cd8f7e,#69415f 45%,#221535 80%);animation:menu-shape-two 11s ease-in-out infinite alternate}
+  .redesign-home .new-mobile-nav a{padding:14px 4px;border-radius:0;border-bottom:1px solid #d5c7f12b;color:#f9f6ff;font:600 clamp(21px,5.5vw,30px)/1.45 var(--heading)}
+  .redesign-home .new-mobile-nav a:last-child{margin-top:16px;border:1px solid #bca3ed66;border-radius:99px;padding:12px 22px;align-self:flex-start;font-size:15px}
+  .redesign-home .new-mobile-nav a:hover,.redesign-home .new-mobile-nav a:focus-visible{color:#d7baff;background:transparent}
+}
+@keyframes menu-shape-one{from{transform:translate(0,0) rotate(35deg)}to{transform:translate(-18px,22px) rotate(41deg)}}
+@keyframes menu-shape-two{from{transform:translate(0,0)}to{transform:translate(18px,-18px)}}
+@media(prefers-reduced-motion:reduce){.redesign-home .new-mobile-nav::before,.redesign-home .new-mobile-nav::after{animation:none}}
+
 
 @keyframes approach-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .redesign-home .approach-principle{animation:approach-float 5s ease-in-out infinite}
