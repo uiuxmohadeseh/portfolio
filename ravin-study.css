@@ -131,3 +131,9 @@
 @media(max-width:850px){.rav-sidebar nav a.is-current::before{left:-8px}}
 .rav-overview{position:relative;isolation:isolate;overflow:hidden;background:#16132f}
 .rav-overview::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('assets/redesign/hero-background.svg') center/cover no-repeat;mask-image:radial-gradient(ellipse 40% 70% at 78% 48%,#000 60%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 40% 70% at 78% 48%,#000 60%,transparent 100%)}
+.ravin-new .rav-overview{border:1px solid #ded4ff21;background:radial-gradient(ellipse at 50% 0%,#5c3ba040,transparent 58%),#120e29;box-shadow:inset 0 1px #ffffff15,0 30px 90px #05031555}
+.ravin-new .rav-section .rav-card{border:1px solid #d5c7f12b;background:linear-gradient(145deg,#302442a8,#151128ef 70%);box-shadow:inset 0 1px #ffffff12,0 14px 40px #05031533}
+.ravin-new .rav-section .rav-card .rav-card{background:#211a35;border-color:#d5c7f12b}
+.ravin-new .rav-sidebar a:hover,.ravin-new .rav-sidebar a.is-current{color:#e2d2ff;background:#a878ff20;border-radius:9px}
+.ravin-new .rav-section h2{color:#f8f6ff}.ravin-new .rav-section h2>span{color:#ff8000}
+.ravin-new .rav-overview::before,.ravin-new .rav-overview::after{display:none}

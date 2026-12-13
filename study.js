@@ -35,7 +35,8 @@
       reader.innerHTML=new TextDecoder().decode(plaintext);
       reader.hidden=false;gate.hidden=true;lock.hidden=false;input.value='';status.textContent='';
       initializeReader();
-      const first=reader.querySelector('h2');first.tabIndex=-1;first.focus({preventScroll:true});
+      const first=reader.querySelector('h2');
+      if(first){first.tabIndex=-1;first.focus({preventScroll:true});requestAnimationFrame(()=>first.scrollIntoView({behavior:'instant',block:'start'}));}
     }catch(_){status.textContent='Incorrect password. Please try again.';input.setAttribute('aria-invalid','true');input.focus()}
     finally{button.disabled=false}
   });
